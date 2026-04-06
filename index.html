@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureNet Systems Pvt Ltd</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ff88;
+  font-family:Consolas,monospace;
+  overflow:hidden;
+}
+
+#matrix{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+#overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+#title{
+  font-size:60px;
+  color:red;
+  letter-spacing:5px;
+}
+
+#sub{
+  margin-top:10px;
+  font-size:18px;
+  color:#ffaa66;
+}
+
+#logs{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:200px;
+  background:rgba(0,0,0,0.8);
+  overflow:auto;
+  font-size:13px;
+  padding:10px;
+}
+
+#progressBox{
+  position:absolute;
+  top:20px;
+  right:20px;
+  width:300px;
+}
+
+.bar{
+  height:10px;
+  background:#222;
+  margin:5px 0;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:red;
+}
+
+#final{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  z-index:5;
+}
+
+#final video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="overlay">
+  <div id="title">SYSTEM BREACH DETECTED</div>
+  <div id="sub">Unauthorized access... extracting data</div>
+</div>
+
+<div id="progressBox">
+  ENCRYPTION
+  <div class="bar"><div id="enc" class="fill"></div></div>
+  DATA TRANSFER
+  <div class="bar"><div id="data" class="fill"></div></div>
+</div>
+
+<div id="logs"></div>
+
+<!-- FINAL VIDEO -->
+<div id="final">
+  <video id="finalVideo" autoplay muted playsinline>
+    <source src="https://github.com/punit-hacker/Punit.Hacker.io" type="video/mp4">
+  </video>
+</div>
+
+<script>
+
+// MATRIX EFFECT
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#00ff88";
+  ctx.font=fontSize+"px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const text=letters.charAt(Math.floor(Math.random()*letters.length));
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+    if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+      drops[i]=0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw,33);
+
+
+// LOGS
+const logs=document.getElementById("logs");
+
+const messages=[
+"Connecting to remote server...",
+"Bypassing firewall...",
+"Injecting payload...",
+"Extracting files...",
+"Decrypting credentials...",
+"Uploading data packets...",
+"Accessing system32...",
+"Privilege escalation success",
+"Remote shell opened",
+"Dumping memory..."
+];
+
+function addLog(){
+  const msg=messages[Math.floor(Math.random()*messages.length)];
+  logs.innerHTML+="> "+msg+"<br>";
+  logs.scrollTop=logs.scrollHeight;
+}
+
+setInterval(addLog,120);
+
+
+// PROGRESS BARS
+let enc=0,data=0;
+
+function updateBars(){
+  enc=Math.min(100,enc+Math.random()*5);
+  data=Math.min(100,data+Math.random()*3);
+
+  document.getElementById("enc").style.width=enc+"%";
+  document.getElementById("data").style.width=data+"%";
+}
+
+setInterval(updateBars,200);
+
+
+// FINAL VIDEO AFTER 5 SECONDS
+setTimeout(()=>{
+  document.getElementById("final").style.display="block";
+},5000);
+
+</script>
+
+</body>
+</html>
